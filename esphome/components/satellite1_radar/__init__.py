@@ -11,7 +11,7 @@ from esphome.core.entity_helpers import (
     register_icon,
     register_unit_of_measurement,
 )
-from esphome.core import CORE, HexInt
+from esphome.core import HexInt
 import esphome.final_validate as fv
 
 CODEOWNERS = ["@FutureProofHomes"]
@@ -25,18 +25,6 @@ def _consume_sockets(config):
     socket.consume_sockets(1, "satellite1_radar")(config)
     return config
 
-
-# Headroom for entities that may be registered dynamically at runtime.
-#
-# These values reserve StaticVector capacity in App for post-detection
-# registration of radar entities.
-RUNTIME_ENTITY_HEADROOM = {
-    "binary_sensor": 1,
-    "sensor": 6,
-    "text_sensor": 5,
-    "switch": 1,
-    "button": 3,
-}
 
 CONF_LD2410_HTML_ID = "ld2410_html_id"
 CONF_LD2450_HTML_ID = "ld2450_html_id"
@@ -76,7 +64,7 @@ async def to_code(config):
     # ESP-IDF 6 removed its built-in json component; use the maintained
     # ESP Component Registry package. The cJSON API and headers are unchanged.
     esp32.add_idf_component(name="espressif/cjson", ref="1.7.19")
-    include_builtin_idf_component("esp_http_server")
+    esp32.include_builtin_idf_component("esp_http_server")
     device_class_indices = {
         "distance": register_device_class("distance"),
         "illuminance": register_device_class("illuminance"),
