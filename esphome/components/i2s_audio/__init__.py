@@ -1,6 +1,6 @@
 from esphome import pins
 import esphome.codegen as cg
-from esphome.components.esp32 import get_esp32_variant
+from esphome.components.esp32 import get_esp32_variant, include_builtin_idf_component
 from esphome.components.esp32.const import (
     VARIANT_ESP32,
     VARIANT_ESP32S2,
@@ -23,6 +23,9 @@ import esphome.final_validate as fv
 CODEOWNERS = ["@jesserockz", "@gnumpi"]
 DEPENDENCIES = ["esp32"]
 MULTI_CONF = True
+
+# ESP-IDF 6 moved the standard I2S driver into its own component.
+include_builtin_idf_component("esp_driver_i2s")
 
 CONF_I2S_DOUT_PIN = "i2s_dout_pin"
 CONF_I2S_DIN_PIN = "i2s_din_pin"
