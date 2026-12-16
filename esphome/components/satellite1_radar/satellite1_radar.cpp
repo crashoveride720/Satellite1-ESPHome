@@ -117,29 +117,10 @@ void Satellite1Radar::process_detection_() {
   }
 }
 
-void Satellite1Radar::create_common_entities_() {
-  const bool radar_present = (this->detected_type_ == RadarType::LD2410 || this->detected_type_ == RadarType::LD2450);
-
-  if (radar_present && this->runtime_tuner_switch_ == nullptr) {
-    this->runtime_tuner_switch_.reset(new Satellite1RadarTunerSwitch());
-    this->runtime_tuner_switch_->set_write_callback([this](bool state) {
-      if (state)
-        this->start_tuner();
-      else
-        this->stop_tuner();
-    });
-    this->runtime_tuner_switch_->configure_dynamic("Radar Tuner WebUI", ENTITY_CATEGORY_DIAGNOSTIC, false,
-                                                   this->icon_meta_.tune_vertical);
-    App.register_switch(this->runtime_tuner_switch_.get());
-    this->runtime_tuner_switch_->publish_state(false);
-  }
-}
-
 void Satellite1Radar::finalize_detection_(RadarType type) {
   this->detected_type_ = type;
   this->detection_complete_ = true;
 
-  this->create_common_entities_();
 
   if (radar_type_text_sensor_ != nullptr) {
     switch (type) {
@@ -167,7 +148,15 @@ void Satellite1Radar::finalize_detection_(RadarType type) {
     ld2410_->set_device_class_indices(this->device_class_meta_);
     ld2410_->set_unit_indices(this->unit_meta_);
     ld2410_->set_icon_indices(this->icon_meta_);
-    ld2410_->create_and_register_entities();
+    ld2410_->presence_sensor = this->presence_binary_sensor_;
+    ld2410_->version_text_sensor = this->firmware_text_sensor_;
+    ld2410_->target_state_text_sensor = this->target_state_text_sensor_;
+    ld2410_->moving_distance = this->moving_distance_sensor_;
+    ld2410_->still_distance = this->still_distance_sensor_;
+    ld2410_->moving_energy = this->moving_energy_sensor_;
+    ld2410_->still_energy = this->still_energy_sensor_;
+    ld2410_->detection_distance = this->detection_distance_sensor_;
+    ld2410_->light_sensor = this->illuminance_sensor_;
     ld2410_->setup();
   } else if (type == RadarType::LD2450) {
     ld2450_ = std::unique_ptr<LD2450Handler>(new LD2450Handler(*this));
@@ -175,8 +164,15 @@ void Satellite1Radar::finalize_detection_(RadarType type) {
     ld2450_->set_device_class_indices(this->device_class_meta_);
     ld2450_->set_unit_indices(this->unit_meta_);
     ld2450_->set_icon_indices(this->icon_meta_);
+    ld2450_->presence_sensor = this->presence_binary_sensor_;
+    ld2450_->version_text_sensor = this->firmware_text_sensor_;
+    ld2450_->target_state_text_sensor = this->target_state_text_sensor_;
+    ld2450_->target_count = this->target_count_sensor_;
+    ld2450_->still_target_count = this->still_target_count_sensor_;
+    ld2450_->moving_target_count = this->moving_target_count_sensor_;
+    for (size_t i = 0; i < 3; i++)
+      ld2450_->zone_state[i] = this->zone_state_text_sensor_[i];
     ld2450_->setup();
-    ld2450_->create_and_register_entities();
   }
 }
 
@@ -238,3 +234,22 @@ void Satellite1Radar::stop_tuner() {
 
 }  // namespace satellite1_radar
 }  // namespace esphome
+
+void Satellite1Radar::factory_reset() {
+  if (ld2410_ != nullptr)
+    ld2410_->factory_reset();
+  else if (ld2450_ != nullptr)
+    ld2450_->factory_reset();
+}
+
+void Satellite1Radar::restart_radar() {
+  if (ld2410_ != nullptr)
+    ld2410_->restart();
+  else if (ld2450_ != nullptr)
+    ld2450_->restart();
+}
+
+void Satellite1Radar::query_params() {
+  if (ld2410_ != nullptr)
+    ld2410_->query_params();
+}
