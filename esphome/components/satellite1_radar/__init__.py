@@ -4,7 +4,7 @@ from pathlib import Path
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome.components import mdns, socket, uart
-from esphome.components.esp32 import include_builtin_idf_component
+from esphome.components import esp32
 from esphome.const import CONF_ESPHOME, CONF_ID, Framework
 from esphome.core.entity_helpers import (
     register_device_class,
@@ -73,7 +73,9 @@ def _final_validate(config):
 FINAL_VALIDATE_SCHEMA = _final_validate
 
 async def to_code(config):
-    include_builtin_idf_component("json")
+    # ESP-IDF 6 removed its built-in json component; use the maintained
+    # ESP Component Registry package. The cJSON API and headers are unchanged.
+    esp32.add_idf_component(name="espressif/cjson", ref="1.7.19")
     include_builtin_idf_component("esp_http_server")
     device_class_indices = {
         "distance": register_device_class("distance"),
@@ -105,11 +107,6 @@ async def to_code(config):
         cg.add_define("USE_ENTITY_UNIT_OF_MEASUREMENT")
     if any(icon_indices.values()):
         cg.add_define("USE_ENTITY_ICON")
-
-    for platform_name, extra in RUNTIME_ENTITY_HEADROOM.items():
-        CORE.platform_counts[platform_name] = (
-            CORE.platform_counts.get(platform_name, 0) + extra
-        )
 
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
