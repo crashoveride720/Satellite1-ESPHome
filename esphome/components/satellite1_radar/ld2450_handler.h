@@ -66,7 +66,6 @@ class LD2450Handler {
   void set_device_class_indices(const DeviceClassMeta &meta) { this->device_class_meta_ = meta; }
   void set_unit_indices(const UnitMeta &meta) { this->unit_meta_ = meta; }
   void set_icon_indices(const IconMeta &meta) { this->icon_meta_ = meta; }
-  void create_and_register_entities();
 
   void setup();
   void loop();
@@ -209,15 +208,6 @@ class LD2450Handler {
   UnitMeta unit_meta_{};
   IconMeta icon_meta_{};
 
-  std::unique_ptr<Satellite1RadarDynamicBinarySensor> runtime_presence_binary_sensor_{};
-  std::unique_ptr<Satellite1RadarDynamicTextSensor> runtime_radar_firmware_text_sensor_{};
-  std::unique_ptr<Satellite1RadarDynamicTextSensor> runtime_target_state_text_sensor_{};
-  std::unique_ptr<Satellite1RadarDynamicTextSensor> runtime_zone_state_text_sensor_[NUM_ZONES]{};
-  std::unique_ptr<Satellite1RadarDynamicSensor> runtime_target_count_sensor_{};
-  std::unique_ptr<Satellite1RadarDynamicSensor> runtime_still_target_count_sensor_{};
-  std::unique_ptr<Satellite1RadarDynamicSensor> runtime_moving_target_count_sensor_{};
-  std::unique_ptr<Satellite1RadarButton> runtime_factory_reset_button_{};
-  std::unique_ptr<Satellite1RadarButton> runtime_restart_button_{};
 };
 
 }  // namespace satellite1_radar
