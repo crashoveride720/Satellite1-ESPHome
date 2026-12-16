@@ -4,7 +4,7 @@ import esphome.config_validation as cv
 from esphome.const import (
     CONF_ID, DEVICE_CLASS_DISTANCE, DEVICE_CLASS_ILLUMINANCE,
     ENTITY_CATEGORY_DIAGNOSTIC, STATE_CLASS_MEASUREMENT,
-    UNIT_CENTIMETER, UNIT_PERCENT,
+    UNIT_CENTIMETER, UNIT_LUX, UNIT_PERCENT,
 )
 from .. import CONF_SATELLITE1_RADAR_ID, Satellite1Radar
 
@@ -40,7 +40,7 @@ CONFIG_SCHEMA = cv.Schema({
         accuracy_decimals=0),
     cv.Optional(CONF_ILLUMINANCE): sensor.sensor_schema(
         entity_category=ENTITY_CATEGORY_DIAGNOSTIC, device_class=DEVICE_CLASS_ILLUMINANCE,
-        state_class=STATE_CLASS_MEASUREMENT),
+        unit_of_measurement=UNIT_LUX, state_class=STATE_CLASS_MEASUREMENT),
     cv.Optional(CONF_TARGETS_TOTAL): sensor.sensor_schema(state_class=STATE_CLASS_MEASUREMENT, accuracy_decimals=0),
     cv.Optional(CONF_TARGETS_STILL): sensor.sensor_schema(state_class=STATE_CLASS_MEASUREMENT, accuracy_decimals=0),
     cv.Optional(CONF_TARGETS_MOVING): sensor.sensor_schema(state_class=STATE_CLASS_MEASUREMENT, accuracy_decimals=0),
