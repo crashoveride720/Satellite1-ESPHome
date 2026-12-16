@@ -39,6 +39,24 @@ class Satellite1Radar : public Component, public uart::UARTDevice {
   RadarType get_detected_type() const { return detected_type_; }
   bool is_detection_complete() const { return detection_complete_; }
   void set_radar_type_text_sensor(text_sensor::TextSensor *sensor) { this->radar_type_text_sensor_ = sensor; }
+  void set_firmware_text_sensor(text_sensor::TextSensor *sensor) { this->firmware_text_sensor_ = sensor; }
+  void set_target_state_text_sensor(text_sensor::TextSensor *sensor) { this->target_state_text_sensor_ = sensor; }
+  void set_zone_1_text_sensor(text_sensor::TextSensor *sensor) { this->zone_state_text_sensor_[0] = sensor; }
+  void set_zone_2_text_sensor(text_sensor::TextSensor *sensor) { this->zone_state_text_sensor_[1] = sensor; }
+  void set_zone_3_text_sensor(text_sensor::TextSensor *sensor) { this->zone_state_text_sensor_[2] = sensor; }
+  void set_presence_binary_sensor(binary_sensor::BinarySensor *sensor) { this->presence_binary_sensor_ = sensor; }
+  void set_moving_distance_sensor(sensor::Sensor *sensor) { this->moving_distance_sensor_ = sensor; }
+  void set_still_distance_sensor(sensor::Sensor *sensor) { this->still_distance_sensor_ = sensor; }
+  void set_moving_energy_sensor(sensor::Sensor *sensor) { this->moving_energy_sensor_ = sensor; }
+  void set_still_energy_sensor(sensor::Sensor *sensor) { this->still_energy_sensor_ = sensor; }
+  void set_detection_distance_sensor(sensor::Sensor *sensor) { this->detection_distance_sensor_ = sensor; }
+  void set_illuminance_sensor(sensor::Sensor *sensor) { this->illuminance_sensor_ = sensor; }
+  void set_target_count_sensor(sensor::Sensor *sensor) { this->target_count_sensor_ = sensor; }
+  void set_still_target_count_sensor(sensor::Sensor *sensor) { this->still_target_count_sensor_ = sensor; }
+  void set_moving_target_count_sensor(sensor::Sensor *sensor) { this->moving_target_count_sensor_ = sensor; }
+  void factory_reset();
+  void restart_radar();
+  void query_params();
 
   // --- Radar tuner server ---
   RadarTunerServer &get_tuner_server() { return tuner_server_; }
@@ -70,7 +88,6 @@ class Satellite1Radar : public Component, public uart::UARTDevice {
  protected:
   void process_detection_();
   void finalize_detection_(RadarType type);
-  void create_common_entities_();
 
   RadarType detected_type_{RadarType::UNKNOWN};
   bool detection_started_{false};
@@ -87,7 +104,19 @@ class Satellite1Radar : public Component, public uart::UARTDevice {
 
   text_sensor::TextSensor *radar_type_text_sensor_{nullptr};
 
-  std::unique_ptr<Satellite1RadarTunerSwitch> runtime_tuner_switch_{};
+  binary_sensor::BinarySensor *presence_binary_sensor_{nullptr};
+  sensor::Sensor *moving_distance_sensor_{nullptr};
+  sensor::Sensor *still_distance_sensor_{nullptr};
+  sensor::Sensor *moving_energy_sensor_{nullptr};
+  sensor::Sensor *still_energy_sensor_{nullptr};
+  sensor::Sensor *detection_distance_sensor_{nullptr};
+  sensor::Sensor *illuminance_sensor_{nullptr};
+  sensor::Sensor *target_count_sensor_{nullptr};
+  sensor::Sensor *still_target_count_sensor_{nullptr};
+  sensor::Sensor *moving_target_count_sensor_{nullptr};
+  text_sensor::TextSensor *firmware_text_sensor_{nullptr};
+  text_sensor::TextSensor *target_state_text_sensor_{nullptr};
+  text_sensor::TextSensor *zone_state_text_sensor_[3]{};
 
   // Protocol handlers (allocated only for detected radar type)
   std::unique_ptr<LD2410Handler> ld2410_{};
