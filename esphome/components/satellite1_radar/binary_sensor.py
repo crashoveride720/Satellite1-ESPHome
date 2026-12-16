@@ -2,7 +2,7 @@ import esphome.codegen as cg
 from esphome.components import binary_sensor
 import esphome.config_validation as cv
 from esphome.const import CONF_ID, DEVICE_CLASS_OCCUPANCY
-from .. import CONF_SATELLITE1_RADAR_ID, Satellite1Radar
+from . import CONF_SATELLITE1_RADAR_ID, Satellite1Radar
 
 DEPENDENCIES = ["satellite1_radar"]
 CONF_PRESENCE = "presence"
