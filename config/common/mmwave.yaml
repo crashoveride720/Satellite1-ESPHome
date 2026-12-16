@@ -6,4 +6,73 @@ text_sensor:
   - platform: satellite1_radar
     id: radar_detected_text
     satellite1_radar_id: sat1_radar
-    name: Radar Detected
+    radar_type:
+      name: Radar Detected
+    firmware:
+      name: Radar Firmware
+    target_state:
+      name: Radar Target
+    zone_1:
+      name: Radar Zone 1
+    zone_2:
+      name: Radar Zone 2
+    zone_3:
+      name: Radar Zone 3
+
+sensor:
+  - platform: satellite1_radar
+    satellite1_radar_id: sat1_radar
+    moving_distance:
+      name: Radar Moving Distance
+    still_distance:
+      name: Radar Still Distance
+    moving_energy:
+      name: Radar Moving Energy
+      disabled_by_default: true
+    still_energy:
+      name: Radar Still Energy
+      disabled_by_default: true
+    detection_distance:
+      name: Radar Detection Distance
+      disabled_by_default: true
+    illuminance:
+      name: Radar Illuminance
+      disabled_by_default: true
+    targets_total:
+      name: Radar Targets Total
+    targets_still:
+      name: Radar Targets Still
+    targets_moving:
+      name: Radar Targets Moving
+
+binary_sensor:
+  - platform: satellite1_radar
+    satellite1_radar_id: sat1_radar
+    presence:
+      name: Room Presence
+
+button:
+  - platform: satellite1_radar
+    satellite1_radar_id: sat1_radar
+    factory_reset:
+      name: Radar Factory Reset
+      on_press:
+        - lambda: id(sat1_radar).factory_reset();
+    restart_radar:
+      name: Radar Restart
+      on_press:
+        - lambda: id(sat1_radar).restart_radar();
+    query_params:
+      name: Radar Update Sensors
+      on_press:
+        - lambda: id(sat1_radar).query_params();
+
+switch:
+  - platform: satellite1_radar
+    satellite1_radar_id: sat1_radar
+    tuner:
+      name: Radar Tuner WebUI
+      on_turn_on:
+        - lambda: id(sat1_radar).start_tuner();
+      on_turn_off:
+        - lambda: id(sat1_radar).stop_tuner();
