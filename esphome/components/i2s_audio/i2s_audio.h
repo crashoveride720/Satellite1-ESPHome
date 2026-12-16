@@ -117,6 +117,7 @@ class I2SPortComponent : public Component {
 
   i2s_std_gpio_config_t get_pin_config() const;
 
+  void set_port(int port) { this->port_ = port; }
   void set_mclk_pin(int pin) { this->mclk_pin_ = pin; }
   void set_bclk_pin(int pin) { this->bclk_pin_ = pin; }
   void set_lrclk_pin(int pin) { this->lrclk_pin_ = pin; }
@@ -155,6 +156,7 @@ class I2SPortComponent : public Component {
   I2SAudioIn *audio_in_{nullptr};
   I2SAudioOut *audio_out_{nullptr};
   i2s_role_t i2s_role_{};
+  int port_{0};
   i2s_chan_handle_t tx_handle_{nullptr};
   i2s_chan_handle_t rx_handle_{nullptr};
   int mclk_pin_{I2S_GPIO_UNUSED};
