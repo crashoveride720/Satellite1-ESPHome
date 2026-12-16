@@ -121,7 +121,6 @@ void Satellite1Radar::finalize_detection_(RadarType type) {
   this->detected_type_ = type;
   this->detection_complete_ = true;
 
-
   if (radar_type_text_sensor_ != nullptr) {
     switch (type) {
       case RadarType::LD2410:
