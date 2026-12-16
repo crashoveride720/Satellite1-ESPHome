@@ -11,10 +11,6 @@ namespace i2s_audio {
 
 static const char *const TAG = "i2s_audio";
 
-#if defined(USE_ESP_IDF) && (ESP_IDF_VERSION_MAJOR >= 5)
-static const uint8_t I2S_NUM_MAX = SOC_I2S_NUM;  // because IDF 5+ took this away :(
-#endif
-
 static const size_t DMA_BUFFERS_COUNT = 4;
 static const size_t I2S_EVENT_QUEUE_COUNT = DMA_BUFFERS_COUNT + 1;
 
@@ -31,17 +27,6 @@ void I2SAudioBase::dump_i2s_settings() const {
 }
 
 void I2SPortComponent::setup() {
-  static i2s_port_t next_port_num = I2S_NUM_0;
-
-  if (next_port_num >= I2S_NUM_MAX) {
-    ESP_LOGE(TAG, "Too many I2S Audio components!");
-    this->mark_failed();
-    return;
-  }
-
-  this->port_ = next_port_num;
-  next_port_num = (i2s_port_t) (next_port_num + 1);
-
   ESP_LOGCONFIG(TAG, "Setting up I2S Audio...");
 }
 
@@ -49,7 +34,7 @@ void I2SPortComponent::dump_config() {
   ESP_LOGCONFIG(TAG, "I2SController:");
   ESP_LOGCONFIG(TAG, "  role: %s", this->i2s_role_ == I2S_ROLE_MASTER ? "primary" : "secondary");
   ESP_LOGCONFIG(TAG, "  AccessMode: %s", this->access_mode_ == I2SAccessMode::DUPLEX ? "duplex" : "exclusive");
-  ESP_LOGCONFIG(TAG, "  Port: %d", this->get_port());
+  ESP_LOGCONFIG(TAG, "  Port: auto");
   if (this->audio_in_ != nullptr) {
     ESP_LOGCONFIG(TAG, "  Reader registered.");
   }
@@ -97,7 +82,7 @@ i2s_std_gpio_config_t I2SPortComponent::get_pin_config() const {
 bool I2SPortComponent::init_driver_(i2s_std_config_t std_cfg) {
   this->lock();
   i2s_chan_config_t chan_cfg = {
-      .id = this->get_port(),
+      .id = I2S_NUM_AUTO,
       .role = this->i2s_role_,
       .dma_desc_num = this->dma_buffer_count_,
       .dma_frame_num = this->dma_buffer_length_,
