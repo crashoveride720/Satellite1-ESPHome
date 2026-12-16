@@ -14,11 +14,9 @@ from esphome.const import (
     CONF_CHANNEL, 
     CONF_ID, 
     CONF_SAMPLE_RATE,
-    CONF_PDM,
     KEY_CORE,
     KEY_FRAMEWORK_VERSION,
 )
-from esphome.core import CORE
 from esphome.cpp_generator import MockObjClass
 import esphome.final_validate as fv
 
