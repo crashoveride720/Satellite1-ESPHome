@@ -6,7 +6,7 @@ from esphome.const import (
     ENTITY_CATEGORY_DIAGNOSTIC, STATE_CLASS_MEASUREMENT,
     UNIT_CENTIMETER, UNIT_LUX, UNIT_PERCENT,
 )
-from .. import CONF_SATELLITE1_RADAR_ID, Satellite1Radar
+from . import CONF_SATELLITE1_RADAR_ID, Satellite1Radar
 
 DEPENDENCIES = ["satellite1_radar"]
 CONF_MOVING_DISTANCE = "moving_distance"
