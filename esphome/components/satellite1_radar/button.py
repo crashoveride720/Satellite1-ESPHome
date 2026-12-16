@@ -12,9 +12,9 @@ CONF_QUERY_PARAMS = "query_params"
 CONFIG_SCHEMA = cv.Schema({
     cv.GenerateID(CONF_ID): cv.declare_id(cg.EntityBase),
     cv.GenerateID(CONF_SATELLITE1_RADAR_ID): cv.use_id(Satellite1Radar),
-    cv.Optional(CONF_FACTORY_RESET): button.button_schema(cg.EntityBase, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:factory"),
-    cv.Optional(CONF_RESTART_RADAR): button.button_schema(cg.EntityBase, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:restart"),
-    cv.Optional(CONF_QUERY_PARAMS): button.button_schema(cg.EntityBase, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:database-refresh"),
+    cv.Optional(CONF_FACTORY_RESET): button.button_schema(button.Button, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:factory"),
+    cv.Optional(CONF_RESTART_RADAR): button.button_schema(button.Button, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:restart"),
+    cv.Optional(CONF_QUERY_PARAMS): button.button_schema(button.Button, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:database-refresh"),
 })
 
 async def to_code(config):
