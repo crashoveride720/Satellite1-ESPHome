@@ -16,4 +16,4 @@ CONFIG_SCHEMA = cv.Schema({
 
 async def to_code(config):
     entities = switch.sub_switches(config)
-    await entities(CONF_TUNER)
+    await entities(CONF_TUNER, None)
