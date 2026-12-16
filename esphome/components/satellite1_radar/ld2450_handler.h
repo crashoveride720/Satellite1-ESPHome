@@ -207,7 +207,6 @@ class LD2450Handler {
   DeviceClassMeta device_class_meta_{};
   UnitMeta unit_meta_{};
   IconMeta icon_meta_{};
-
 };
 
 }  // namespace satellite1_radar
