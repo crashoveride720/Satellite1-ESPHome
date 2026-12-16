@@ -18,7 +18,6 @@ CONFIG_SCHEMA = cv.Schema({
 })
 
 async def to_code(config):
-    hub = await cg.get_variable(config[CONF_SATELLITE1_RADAR_ID])
     entities = button.sub_buttons(config)
     await entities(CONF_FACTORY_RESET)
     await entities(CONF_RESTART_RADAR)
