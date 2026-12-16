@@ -21,6 +21,6 @@ CONFIG_SCHEMA = cv.Schema({
 
 async def to_code(config):
     entities = button.sub_buttons(config)
-    await entities(CONF_FACTORY_RESET)
-    await entities(CONF_RESTART_RADAR)
-    await entities(CONF_QUERY_PARAMS)
+    await entities(CONF_FACTORY_RESET, None)
+    await entities(CONF_RESTART_RADAR, None)
+    await entities(CONF_QUERY_PARAMS, None)
