@@ -232,9 +232,6 @@ void Satellite1Radar::stop_tuner() {
   tuner_server_.stop();
 }
 
-}  // namespace satellite1_radar
-}  // namespace esphome
-
 void Satellite1Radar::factory_reset() {
   if (ld2410_ != nullptr)
     ld2410_->factory_reset();
@@ -253,3 +250,6 @@ void Satellite1Radar::query_params() {
   if (ld2410_ != nullptr)
     ld2410_->query_params();
 }
+
+}  // namespace satellite1_radar
+}  // namespace esphome
