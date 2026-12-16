@@ -80,7 +80,7 @@ i2s_std_gpio_config_t I2SPortComponent::get_pin_config() const {
 bool I2SPortComponent::init_driver_(i2s_std_config_t std_cfg) {
   this->lock();
   i2s_chan_config_t chan_cfg = {
-      .id = static_cast<i2s_port_t>(this->port_),
+      .id = this->port_,
       .role = this->i2s_role_,
       .dma_desc_num = this->dma_buffer_count_,
       .dma_frame_num = this->dma_buffer_length_,
