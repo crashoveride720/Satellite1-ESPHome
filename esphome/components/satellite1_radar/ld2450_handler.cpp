@@ -39,6 +39,7 @@ void LD2450Handler::setup() {
   reboot_required_ = false;
 }
 
+// removed runtime entity factory: all entities are registered by code generation
 void LD2450Handler::create_and_register_entities() {
   if (this->presence_sensor == nullptr) {
     this->runtime_presence_binary_sensor_.reset(new Satellite1RadarDynamicBinarySensor());
