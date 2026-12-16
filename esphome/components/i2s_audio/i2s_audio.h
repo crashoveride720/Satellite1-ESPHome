@@ -126,7 +126,6 @@ class I2SPortComponent : public Component {
   bool try_lock() { return this->lock_.try_lock(); }
   void unlock() { this->lock_.unlock(); }
 
-
   void set_audio_in(I2SAudioIn *comp_in) { this->audio_in_ = comp_in; }
   void set_audio_out(I2SAudioOut *comp_out) { this->audio_out_ = comp_out; }
 
