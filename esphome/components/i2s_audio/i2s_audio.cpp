@@ -34,7 +34,7 @@ void I2SPortComponent::dump_config() {
   ESP_LOGCONFIG(TAG, "I2SController:");
   ESP_LOGCONFIG(TAG, "  role: %s", this->i2s_role_ == I2S_ROLE_MASTER ? "primary" : "secondary");
   ESP_LOGCONFIG(TAG, "  AccessMode: %s", this->access_mode_ == I2SAccessMode::DUPLEX ? "duplex" : "exclusive");
-  ESP_LOGCONFIG(TAG, "  Port: auto");
+  ESP_LOGCONFIG(TAG, "  Port: %d", this->port_);
   if (this->audio_in_ != nullptr) {
     ESP_LOGCONFIG(TAG, "  Reader registered.");
   }
@@ -82,7 +82,7 @@ i2s_std_gpio_config_t I2SPortComponent::get_pin_config() const {
 bool I2SPortComponent::init_driver_(i2s_std_config_t std_cfg) {
   this->lock();
   i2s_chan_config_t chan_cfg = {
-      .id = I2S_NUM_AUTO,
+      .id = static_cast<i2s_port_t>(this->port_),
       .role = this->i2s_role_,
       .dma_desc_num = this->dma_buffer_count_,
       .dma_frame_num = this->dma_buffer_length_,
