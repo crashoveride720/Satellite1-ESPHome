@@ -239,7 +239,7 @@ CONFIG_SCHEMA = cv.All(
     ),
 )
 
-def _final_validate(_):
+def _final_validate_config(_):
     i2s_audio_configs = fv.full_config.get()[CONF_I2S_AUDIO]
     variant = get_esp32_variant()
     if variant not in I2S_PORTS:
@@ -248,14 +248,28 @@ def _final_validate(_):
         raise cv.Invalid(
             f"Only {I2S_PORTS[variant]} I2S audio ports are supported on {variant}"
         )
+    _I2S_PORT_MAP.clear()
+    for port, bus_config in enumerate(i2s_audio_configs):
+        _I2S_PORT_MAP[str(bus_config[CONF_ID])] = port
 
 
-FINAL_VALIDATE_SCHEMA = _final_validate
+# The ESP-IDF channel API supports I2S_NUM_AUTO, but assigning ports during
+# code generation matches ESPHome's upstream model and keeps multi-bus
+# allocation deterministic.
+_I2S_PORT_MAP = {}
+
+
+def _final_validate(_):
+    _final_validate_config(_)
 
 
 async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
+    port = _I2S_PORT_MAP.get(str(config[CONF_ID]))
+    if port is None:
+        raise cv.Invalid(f"No I2S port assigned for {config[CONF_ID]}")
+    cg.add(var.set_port(port))
     # ESP-IDF 6 excludes the standard I2S driver unless explicitly re-enabled.
     include_builtin_idf_component("esp_driver_i2s")
     cg.add(var.set_i2s_role(I2S_ROLE_OPTIONS[config[CONF_I2S_MODE]]))
