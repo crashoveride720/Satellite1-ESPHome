@@ -9,7 +9,7 @@ CONF_TUNER = "tuner"
 CONFIG_SCHEMA = cv.Schema({
     cv.GenerateID(CONF_ID): cv.declare_id(cg.EntityBase),
     cv.GenerateID(CONF_SATELLITE1_RADAR_ID): cv.use_id(Satellite1Radar),
-    cv.Optional(CONF_TUNER): switch.switch_schema(cg.EntityBase, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:tune-vertical"),
+    cv.Optional(CONF_TUNER): switch.switch_schema(switch.Switch, entity_category=ENTITY_CATEGORY_DIAGNOSTIC, icon="mdi:tune-vertical"),
 })
 
 async def to_code(config):
