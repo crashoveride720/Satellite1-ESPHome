@@ -1,6 +1,7 @@
 from esphome import pins
 import esphome.codegen as cg
 from esphome.components.esp32 import get_esp32_variant, include_builtin_idf_component
+from esphome.components.microphone import DOMAIN as MICROPHONE_DOMAIN
 from esphome.components.esp32.const import (
     VARIANT_ESP32,
     VARIANT_ESP32S2,
@@ -13,6 +14,7 @@ from esphome.const import (
     CONF_CHANNEL, 
     CONF_ID, 
     CONF_SAMPLE_RATE,
+    CONF_PDM,
     KEY_CORE,
     KEY_FRAMEWORK_VERSION,
 )
@@ -249,8 +251,23 @@ def _final_validate_config(_):
             f"Only {I2S_PORTS[variant]} I2S audio ports are supported on {variant}"
         )
     _I2S_PORT_MAP.clear()
-    for port, bus_config in enumerate(i2s_audio_configs):
-        _I2S_PORT_MAP[str(bus_config[CONF_ID])] = port
+    port0_parent_id = None
+    for mic_config in fv.full_config.get().get(MICROPHONE_DOMAIN, []):
+        if CONF_I2S_AUDIO_ID not in mic_config:
+            continue
+        if mic_config.get(CONF_PDM) or mic_config.get("adc_type") == "internal":
+            if port0_parent_id is not None:
+                raise cv.Invalid("Only one PDM/ADC microphone is supported (requires I2S port 0)")
+            port0_parent_id = str(mic_config[CONF_I2S_AUDIO_ID])
+    next_port = 0
+    if port0_parent_id is not None:
+        _I2S_PORT_MAP[port0_parent_id] = next_port
+        next_port += 1
+    for bus_config in i2s_audio_configs:
+        bus_id = str(bus_config[CONF_ID])
+        if bus_id != port0_parent_id:
+            _I2S_PORT_MAP[bus_id] = next_port
+            next_port += 1
 
 
 # The ESP-IDF channel API supports I2S_NUM_AUTO, but assigning ports during
@@ -261,6 +278,9 @@ _I2S_PORT_MAP = {}
 
 def _final_validate(_):
     _final_validate_config(_)
+
+
+FINAL_VALIDATE_SCHEMA = _final_validate
 
 
 async def to_code(config):
